@@ -1,54 +1,243 @@
-# ExpandTesting Selenium Java Framework
+# ExpandTest – Selenium Java Framework
 
-This is a reusable Selenium-Java TestNG framework for `https://practice.expandtesting.com`.
-It follows Page Object Model, central configuration, WebDriverManager setup, explicit waits,
-automatic screenshots on failure, retry handling, and an advanced ExtentReports dashboard.
+## Project Overview
 
-## Run
+ExpandTest is a Selenium Java Automation Framework for:
+
+🔗 [https://practice.expandtesting.com](https://practice.expandtesting.com)
+
+### Technologies Used
+
+* Java
+* Selenium
+* TestNG
+* Maven
+* WebDriverManager
+* Extent Reports
+
+### Framework Principles
+
+* Readability
+* Reusability
+* Maintainability
+* DRY Principle
+* KISS Principle
+* Modularity
+* Encapsulation
+* Scalability
+
+---
+
+# Modules Covered
+
+## 1. Authentication
+
+* Register
+* Login
+* Logout
+* Invalid login validation
+* Empty field validation
+
+## 2. Notes
+
+* Create note
+* Edit note
+* Delete note
+* Filter notes
+
+## 3. Forms
+
+* Input fields
+* Dropdowns
+* Checkboxes
+* Radio buttons
+
+## 4. Alerts
+
+* JS Alert
+* JS Confirm
+* JS Prompt
+
+## 5. Validations
+
+* Empty fields
+* Invalid email
+* Password validation
+
+---
+
+# Main Features
+
+* Page Object Model (POM)
+* Data Driven Testing
+* Screenshot on failure
+* Extent Reports
+* Retry failed tests
+* Parallel execution
+* Headless execution
+* WebDriverWait & FluentWait
+* No Thread.sleep()
+
+---
+
+# Project Structure
 
 ```bash
-mvn test
+ExpandTest/
+│
+├── src/
+│   ├── main/java/
+│   │   ├── base/
+│   │   ├── pages/
+│   │   ├── utils/
+│   │   └── listeners/
+│   │
+│   ├── test/java/
+│   │   ├── tests/
+│   │   └── dataprovider/
+│
+├── screenshots/
+├── reports/
+├── testng.xml
+├── pom.xml
+└── README.md
 ```
 
-Configuration lives in:
+---
+
+# Maven Dependencies
+
+```xml
+selenium-java
+testng
+webdrivermanager
+extentreports
+apache poi
+```
+
+---
+
+# Config Properties
+
+```properties
+browser=chrome
+baseUrl=https://practice.expandtesting.com
+explicitWait=40
+headless=false
+```
+
+---
+
+# Test Execution
+
+## Run Using Maven
+
+```bash
+mvn clean test
+```
+
+## Run Using TestNG
+
+```bash
+testng.xml
+```
+
+---
+
+# TestNG Features
+
+* @Test
+* @BeforeMethod
+* @AfterMethod
+* @DataProvider
+* @Listeners
+
+---
+
+# Wait Strategy
+
+### Used:
+
+* WebDriverWait
+* FluentWait
+
+❌ Thread.sleep() not used
+
+---
+
+# Reporting Features
+
+* Advanced Extent Report
+* Pass/Fail Status
+* Screenshot on failure
+* Timestamp report
+* Charts and dashboard
+
+---
+
+# Test Coverage
+
+| Module           | Tests |
+| ---------------- | ----- |
+| Authentication   | 15    |
+| Notes            | 20    |
+| Forms            | 15    |
+| Alerts           | 10    |
+| Validations      | 10    |
+| Dynamic Elements | 5     |
+| Failure Tests    | 5     |
+| Total            | 80    |
+
+---
+
+# Coding Standards
+
+✅ Readable code
+
+✅ Reusable methods
+
+✅ No duplicate code
+
+✅ Simple framework design
+
+✅ Separate Page & Test classes
+
+✅ Centralized configuration
+
+---
+
+# Important Rules
+
+* No Thread.sleep()
+* No hardcoded URLs
+* No WebDriver code inside tests
+* All tests use POM
+* Screenshot on failure enabled
+
+---
+
+# Sample Flow
 
 ```text
-src/test/resources/config.properties
+Launch Browser
+→ Login
+→ Perform Actions
+→ Validate Results
+→ Generate Report
+→ Close Browser
 ```
 
-Important values:
+---
 
-- `browser=chrome` or `firefox`
-- `headless=false` so execution is visible during demo
-- `timeout.seconds=30` for slower live-site actions
-- `notes.user.email` can be left blank to generate a unique account per run
+# Future Enhancements
 
-## Coverage
+* Jenkins Integration
+* Docker Support
+* Allure Reports
+* Cross Browser Testing
 
-The suite contains 70 real runtime test cases:
+---
 
-- Authentication: registration, valid login, invalid login, logout, empty fields, invalid email, short password
-- Notes: create, edit, delete, category filtering, search, boundary content checks
-- Forms: inputs, dropdowns, checkboxes, radio buttons
-- Alerts: JS alert, confirm, prompt accept/dismiss flows
-- Dynamic and validation: dynamic loading, dynamic controls, notes validation, form validation
+# Conclusion
 
-## Framework Structure
-
-```text
-src/test/java/com/expandtesting/base       BasePage and BaseTest
-src/test/java/com/expandtesting/config     ConfigReader
-src/test/java/com/expandtesting/driver     DriverFactory and DriverManager
-src/test/java/com/expandtesting/listeners  Extent listener and retry wiring
-src/test/java/com/expandtesting/pages      Page Object Model classes
-src/test/java/com/expandtesting/tests      TestNG test classes
-src/test/java/com/expandtesting/utils      Screenshots, data, reports, user journey helpers
-```
-
-## Evidence
-
-- HTML report: `reports/expandtesting-advanced-report.html`
-- Failure screenshots: `screenshots/*.png`
-
-There is no `Thread.sleep()` usage. Test classes do not use locators or direct element actions;
-all browser interaction is encapsulated in page objects and shared framework utilities.
+ExpandTest is a clean and scalable Selenium Automation Framework designed for hackathons and real-world projects using industry best practices.
