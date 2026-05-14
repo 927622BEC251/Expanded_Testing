@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Single Intentional Failure Suite">
+    <listeners>
+        <listener class-name="com.expandtesting.listeners.ExtentTestListener"/>
+    </listeners>
+    <test name="Intentional Screenshot Failure">
+        <classes>
+            <class name="com.expandtesting.tests.AlertTests">
+                <methods>
+                    <include name="jsAlertAcceptShowsResult"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
